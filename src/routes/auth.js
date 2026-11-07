@@ -64,10 +64,10 @@ function publicUser(user, req) {
     const cardsShared = activeProfile ? (activeProfile.cardsShared || 0) : (user.cardsShared || 0);
     const referralCount = activeProfile ? (activeProfile.referralCount || 0) : (user.referralCount || 0);
 
-    return {
+        return {
         id: user._id,
         email: user.email,
-        fullName: user.fullName,
+        fullName: activeProfile ? activeProfile.name : user.fullName, // <-- Fix applied
         phone: user.phone,
         segment: user.segment,
         language: user.language,
