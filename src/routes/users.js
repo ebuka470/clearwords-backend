@@ -8,13 +8,12 @@ import {
     authenticateUser,
     authenticateOptionalUser
 } from '../middleware/auth.js';
+import { resolveProfile } from '../middleware/profile.js';
 
 const router = express.Router();
 
 // ============================================
 // VALID ENUM VALUES
-// Kept in sync with models/User.js — reject silently invalid
-// values by falling back to defaults instead of throwing.
 // ============================================
 const VALID_ACCOUNT_TYPES = ['personal', 'family'];
 const VALID_LEARNING_FOR = ['myself', 'child', 'family', 'both'];
@@ -36,6 +35,7 @@ const VALID_GOALS = [
 router.put(
     '/profile',
     authenticateUser,
+    resolveProfile,
     async (req, res) => {
         const {
             fullName,
@@ -115,7 +115,6 @@ router.put(
                 user.location = location.trim();
             }
 
-            // Language: accept either `language` or `primaryLanguage`
             const resolvedLanguage = language || primaryLanguage;
             if (typeof resolvedLanguage === 'string') {
                 user.language = resolvedLanguage;
@@ -260,12 +259,6 @@ router.get(
 
 // ============================================
 // GET /api/users/:userId/community-profile
-//
-// What a pod / pair member sees when tapping someone's name or photo.
-// WHITELIST ONLY: name, username, avatar, bio, language, joined date and
-// learning progress. Never tier, pods, pairs, email or anything else.
-// Private profiles are visible only to people who share an active pod or
-// an active pair with them (and to the owner).
 // ============================================
 
 router.get(
@@ -349,8 +342,6 @@ router.get(
 
 // ============================================
 // GET /api/users/:identifier
-//
-// Public profile. Authentication is optional.
 // ============================================
 
 router.get(
@@ -377,17 +368,9 @@ router.get(
                 return res.status(404).json({ error: 'User not found' });
             }
 
-            // ------------------------------------
-            // Is the requester the owner?
-            // ------------------------------------
-
             const isSelf =
                 !!req.userId &&
                 user._id.toString() === req.userId.toString();
-
-            // ------------------------------------
-            // Private profile
-            // ------------------------------------
 
             if (!user.isPublic && !isSelf) {
                 return res.json({
@@ -399,10 +382,6 @@ router.get(
                     message: 'This profile is private'
                 });
             }
-
-            // ------------------------------------
-            // Public profile
-            // ------------------------------------
 
             const publicProfile = {
                 id: user._id,
@@ -421,10 +400,6 @@ router.get(
                 cardsShared: user.cardsShared,
                 createdAt: user.createdAt
             };
-
-            // ------------------------------------
-            // Private fields for owner
-            // ------------------------------------
 
             if (isSelf) {
                 publicProfile.subscriptionTier = user.subscriptionTier;

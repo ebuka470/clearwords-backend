@@ -7,6 +7,7 @@ import Referral from '../models/Referral.js';
 import Notification from '../models/Notification.js';
 import { rateLimiter } from '../middleware/rateLimit.js';
 import { authenticateUser } from '../middleware/auth.js';
+import { resolveProfile } from '../middleware/profile.js';
 
 const router = express.Router();
 
@@ -30,11 +31,8 @@ const VALID_GOALS = [
     'visit_nigeria'
 ];
 
-// Values of `learningFor` that imply the user intends to set up family profiles.
 const FAMILY_LEARNING_FOR = new Set(['child', 'family', 'both']);
 
-// How a self-reported placement level maps to a starting curriculum level.
-// "zero"/"few_words" start at 1, comfortable learners start at 20.
 const STARTING_LEVEL_BY_PLACEMENT = {
     zero: 1,
     few_words: 1,
@@ -54,7 +52,18 @@ function issueToken(user) {
     );
 }
 
-function publicUser(user) {
+function publicUser(user, req) {
+    // 1. Check if a child profile is active via the X-Profile-Id header
+    const activeProfile = req && req.profileId 
+        ? (user.familyProfiles || []).find(p => p._id.toString() === req.profileId.toString())
+        : null;
+
+    // 2. If a child is active, use their community counters. Otherwise, use the parent's.
+    const podsJoined = activeProfile ? (activeProfile.podsJoined || 0) : (user.podsJoined || 0);
+    const activePairs = activeProfile ? (activeProfile.activePairs || 0) : (user.activePairs || 0);
+    const cardsShared = activeProfile ? (activeProfile.cardsShared || 0) : (user.cardsShared || 0);
+    const referralCount = activeProfile ? (activeProfile.referralCount || 0) : (user.referralCount || 0);
+
     return {
         id: user._id,
         email: user.email,
@@ -72,7 +81,7 @@ function publicUser(user) {
         subscriptionTier: user.subscriptionTier,
         subscriptionExpires: user.subscriptionExpires,
         referralCode: user.referralCode,
-        referralCount: user.referralCount || 0,
+        referralCount: referralCount, 
         pendingReferrals: user.pendingReferrals || 0,
         referralsRewarded: user.referralsRewarded || 0,
         referredBy: user.referredBy,
@@ -86,9 +95,9 @@ function publicUser(user) {
         location: user.location,
         isPublic: user.isPublic,
         isVerified: user.isVerified,
-        podsJoined: user.podsJoined || 0,
-        activePairs: user.activePairs || 0,
-        cardsShared: user.cardsShared || 0,
+        podsJoined: podsJoined, 
+        activePairs: activePairs, 
+        cardsShared: cardsShared, 
 
         // ---- Family accounts ----
         familyProfiles: (user.familyProfiles || []).map(p => ({
@@ -98,7 +107,11 @@ function publicUser(user) {
             color: p.color,
             language: p.language,
             role: p.role,
-            createdAt: p.createdAt
+            createdAt: p.createdAt,
+            podsJoined: p.podsJoined || 0, 
+            activePairs: p.activePairs || 0,
+            cardsShared: p.cardsShared || 0,
+            referralCount: p.referralCount || 0
         })),
         activeProfileId: user.activeProfileId || null,
         familyIntent: !!user.familyIntent,
@@ -109,11 +122,6 @@ function publicUser(user) {
     };
 }
 
-/**
- * Derive familyIntent from what the user told us during onboarding.
- * The onboarding flow no longer sends `accountType`; it sends `learningFor`.
- * Legacy clients may still send `accountType: 'family'`.
- */
 function deriveFamilyIntent(accountType, learningFor) {
     if (accountType === 'family') return true;
     if (FAMILY_LEARNING_FOR.has(learningFor)) return true;
@@ -141,7 +149,6 @@ router.post('/signup', async (req, res) => {
         level
     } = req.body;
 
-    // --- Field alias resolution ---
     const resolvedFullName = (fullName && String(fullName).trim())
         || [firstName, lastName].filter(Boolean).join(' ').trim()
         || (email ? String(email).split('@')[0] : '');
@@ -158,7 +165,6 @@ router.post('/signup', async (req, res) => {
 
     const normalizedEmail = String(email).toLowerCase().trim();
 
-    // --- Onboarding field sanitization ---
     const resolvedAccountType = VALID_ACCOUNT_TYPES.includes(accountType)
         ? accountType
         : 'personal';
@@ -177,7 +183,6 @@ router.post('/signup', async (req, res) => {
 
     const startingLevel = STARTING_LEVEL_BY_PLACEMENT[resolvedPlacement] || 1;
 
-    // ---- Family intent (derived, not charged, not created here) ----
     const familyIntent = deriveFamilyIntent(resolvedAccountType, resolvedLearningFor);
 
     try {
@@ -202,7 +207,6 @@ router.post('/signup', async (req, res) => {
             familyIntent
         });
 
-        // Initial personal progress — profileId is null for personal accounts.
         await Progress.create({
             userId: user._id,
             profileId: null,
@@ -214,7 +218,6 @@ router.post('/signup', async (req, res) => {
             currentLevel: startingLevel
         });
 
-        // ---- Referral redemption (non-fatal) ----
         let referralResult = null;
         if (referralCode) {
             try {
@@ -274,7 +277,7 @@ router.post('/signup', async (req, res) => {
         res.status(201).json({
             success: true,
             token,
-            user: publicUser(user),
+            user: publicUser(user, req),
             referral: referralResult
         });
 
@@ -324,7 +327,7 @@ router.post(
             res.json({
                 success: true,
                 token,
-                user: publicUser(user)
+                user: publicUser(user, req)
             });
 
         } catch (error) {
@@ -394,44 +397,21 @@ router.post(
 // ============================================
 // GET /api/auth/me
 // ============================================
-router.get('/me', async (req, res) => {
-    const authHeader = req.headers.authorization;
-    if (!authHeader || !authHeader.startsWith('Bearer ')) {
-        return res.status(401).json({ error: 'Missing authorization header' });
-    }
-
-    const token = authHeader.split(' ')[1];
-
+router.get('/me', authenticateUser, resolveProfile, async (req, res) => {
     try {
-        const decoded = jwt.verify(token, process.env.JWT_SECRET, {
-            algorithms: ['HS256']
-        });
-
-        const user = await User.findById(decoded.sub);
+        const user = await User.findById(req.userId);
         if (!user) {
             return res.status(404).json({ error: 'User not found' });
-        }
-
-        if (
-            user.passwordChangedAt &&
-            decoded.iat &&
-            decoded.iat * 1000 < user.passwordChangedAt.getTime()
-        ) {
-            return res.status(401).json({
-                error: 'Session expired — please log in again'
-            });
         }
 
         user.lastActive = new Date();
         user.lastSeen = new Date();
         await user.save();
 
-        res.json(publicUser(user));
+        // Pass `req` so publicUser knows if a child profile is active
+        res.json(publicUser(user, req));
 
     } catch (error) {
-        if (error.name === 'TokenExpiredError') {
-            return res.status(401).json({ error: 'Token expired' });
-        }
         console.error('Get user error:', error.message);
         res.status(401).json({ error: 'Unauthorized' });
     }
