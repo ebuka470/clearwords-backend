@@ -83,7 +83,16 @@ function geminiErrorResponse(error) {
   };
 }
 
-function buildLessonPrompt({ topic, language, level, nativeLanguage, context }) {
+/**
+ * Build the learner label the AI sees. Uses the active profile's name
+ * when the request is made from a family profile, otherwise the
+ * account owner's full name.
+ */
+function learnerLabel(req, user) {
+  return req.profile?.name || user?.fullName || 'learner';
+}
+
+function buildLessonPrompt({ topic, language, level, nativeLanguage, context, learner }) {
   const langNames = {
     yoruba: 'Yoruba',
     hausa: 'Hausa',
@@ -96,7 +105,7 @@ function buildLessonPrompt({ topic, language, level, nativeLanguage, context }) 
 
   return `You are a language teacher creating a short, practical lesson for a learner of ${target}.
 
-Learner profile:
+Learner: ${learner}
 - Level: ${level}
 - Native language: ${nativeLanguage || 'English'}
 - Topic they want: ${topic}${context ? `\n- Extra context: ${context}` : ''}
@@ -238,6 +247,20 @@ router.post('/chat', authenticateUser, resolveProfile, async (req, res) => {
     if (!user) return res.status(404).json({ status: 'error', message: 'User not found' });
     if (user.isBanned) return res.status(403).json({ status: 'error', message: 'Account is banned' });
 
+    // Ensure the AI knows the correct learner identity when a profile is active.
+    // The client may already include a "Learner:" line in the prompt; we rewrite
+    // it here so the backend is the source of truth.
+    const learner = learnerLabel(req, user);
+    let effectivePrompt = prompt;
+    if (/^\s*Learner:/im.test(effectivePrompt)) {
+      effectivePrompt = effectivePrompt.replace(
+        /^\s*Learner:.*$/im,
+        `Learner: ${learner}`
+      );
+    } else {
+      effectivePrompt = `Learner: ${learner}\n${effectivePrompt}`;
+    }
+
     const limit = CHAT_LIMITS[user.subscriptionTier] ?? CHAT_LIMITS.free;
     const dateKey = getDateKey(timezoneOffsetMinutes);
 
@@ -254,7 +277,7 @@ router.post('/chat', authenticateUser, resolveProfile, async (req, res) => {
       const response = await geminiWithRetry(() =>
         client.models.generateContent({
           model: GEMINI_MODEL,
-          contents: prompt
+          contents: effectivePrompt
         })
       );
       text = response?.text || '';
@@ -357,7 +380,8 @@ router.post('/custom-lesson', authenticateUser, resolveProfile, async (req, res)
       language: effectiveLanguage,
       level: effectiveLevel,
       nativeLanguage: user.language || 'english',
-      context
+      context,
+      learner: learnerLabel(req, user)
     });
 
     let rawText;

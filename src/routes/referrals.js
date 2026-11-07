@@ -19,6 +19,24 @@ const REFERRALS_PER_REWARD = 12;
 const REWARD_DAYS = 30;
 
 // ============================================
+// HELPER — profile counter increment
+//
+// Referral qualification happens asynchronously (when the referred
+// user finishes their first lesson), so we can't read req.profileId
+// here. We increment the referrer's *currently active* family profile
+// as well as the account-level counter.
+// ============================================
+
+async function incActiveProfileReferralCount(referrerId) {
+    const referrer = await User.findById(referrerId).select('activeProfileId');
+    if (!referrer || !referrer.activeProfileId) return;
+    await User.updateOne(
+        { _id: referrerId, 'familyProfiles._id': referrer.activeProfileId },
+        { $inc: { 'familyProfiles.$.referralCount': 1 } }
+    );
+}
+
+// ============================================
 // GET /api/referrals/me
 // ============================================
 
@@ -465,6 +483,9 @@ export async function qualifyReferralForUser(
                 }
             }
         );
+
+        // Also credit the referrer's currently active family profile.
+        await incActiveProfileReferralCount(ref.referrerId);
 
         const referred =
             await User.findById(

@@ -13,6 +13,36 @@ import { canCreatePair, getUserLimits } from '../middleware/tierGate.js';
 const router = express.Router();
 
 /* ============================================================
+   HELPERS
+   ============================================================ */
+
+/**
+ * The display identity for the active profile, falling back to the
+ * account owner when there is no profile.
+ */
+function activeIdentity(req, user) {
+    const profile = req.profile || null;
+    return {
+        name: profile?.name || user?.fullName || '',
+        avatar: profile?.emoji || user?.avatarUrl || '',
+        username: profile?.name
+            ? profile.name.toLowerCase().replace(/\s+/g, '_')
+            : (user?.username || (user?.email ? user.email.split('@')[0] : ''))
+    };
+}
+
+/**
+ * Increment a counter on the active family profile, if any.
+ */
+async function incProfileCounter(req, field, amount = 1) {
+    if (!req.profileId) return;
+    await User.updateOne(
+        { _id: req.userId, 'familyProfiles._id': req.profileId },
+        { $inc: { [`familyProfiles.$.${field}`]: amount } }
+    );
+}
+
+/* ============================================================
    VOICE / VIDEO SLOT COUNTING
    ============================================================ */
 
@@ -286,15 +316,17 @@ router.post('/request', authenticateUser, resolveProfile, async (req, res) => {
             ...flags
         });
 
+        const identity = activeIdentity(req, user);
+
         await Notification.create({
             userId: resolvedTargetId,
             profileId: target.activeProfileId || null,
             type: 'pair_matched',
             sourceId: user._id,
-            sourceUsername: user.username || 'User',
-            sourceAvatar: user.avatarUrl || '',
+            sourceUsername: identity.username || 'User',
+            sourceAvatar: identity.avatar || '',
             pairId: pair._id,
-            content: `${user.fullName || 'Someone'} wants to pair with you`
+            content: `${identity.name || 'Someone'} wants to pair with you`
         });
 
         res.status(201).json(pair);
@@ -436,6 +468,9 @@ router.post('/match', authenticateUser, resolveProfile, async (req, res) => {
 
         await User.findByIdAndUpdate(me._id, { $inc: { activePairs: 1 } });
         await User.findByIdAndUpdate(target._id, { $inc: { activePairs: 1 } });
+        await incProfileCounter(req, 'activePairs', 1);
+
+        const myIdentity = activeIdentity(req, me);
 
         await Notification.insertMany([
             {
@@ -443,10 +478,10 @@ router.post('/match', authenticateUser, resolveProfile, async (req, res) => {
                 profileId: target.activeProfileId || null,
                 type: 'pair_matched',
                 sourceId: me._id,
-                sourceUsername: me.username || 'User',
-                sourceAvatar: me.avatarUrl || '',
+                sourceUsername: myIdentity.username || 'User',
+                sourceAvatar: myIdentity.avatar || '',
                 pairId: pair._id,
-                content: `You were auto-matched with ${me.fullName || 'a learner'} for ${languageA} ↔ ${languageB}`
+                content: `You were auto-matched with ${myIdentity.name || 'a learner'} for ${languageA} ↔ ${languageB}`
             },
             {
                 userId: me._id,
@@ -520,6 +555,7 @@ router.post('/:pairId/accept', authenticateUser, resolveProfile, async (req, res
 
         await User.findByIdAndUpdate(pair.userA, { $inc: { activePairs: 1 } });
         await User.findByIdAndUpdate(pair.userB, { $inc: { activePairs: 1 } });
+        await incProfileCounter(req, 'activePairs', 1);
 
         res.json({ success: true, pair });
     } catch (error) {
@@ -558,6 +594,7 @@ router.delete('/:pairId', authenticateUser, resolveProfile, async (req, res) => 
 
         await User.findByIdAndUpdate(pair.userA, { $inc: { activePairs: -1 } });
         await User.findByIdAndUpdate(pair.userB, { $inc: { activePairs: -1 } });
+        await incProfileCounter(req, 'activePairs', -1);
 
         // Notify the other side
         const isUserA = String(pair.userA) === String(req.userId);
@@ -659,6 +696,7 @@ router.post('/:pairId/read', authenticateUser, resolveProfile, async (req, res) 
 
 /* ============================================================
    POST /api/pairs/:pairId/messages
+   Uses active profile identity when present.
    ============================================================ */
 router.post('/:pairId/messages', authenticateUser, resolveProfile, moderationMiddleware, async (req, res) => {
     const { pairId } = req.params;
@@ -685,6 +723,8 @@ router.post('/:pairId/messages', authenticateUser, resolveProfile, moderationMid
             pairId,
             profileId: req.profileId || null,
             senderId: req.userId,
+            senderName: req.profile?.name || undefined,
+            senderAvatar: req.profile?.emoji || undefined,
             text: messageText
         });
 
@@ -693,8 +733,9 @@ router.post('/:pairId/messages', authenticateUser, resolveProfile, moderationMid
 
         const isUserA = String(pair.userA) === String(req.userId);
         const partnerId = isUserA ? pair.userB : pair.userA;
-        const sender = await User.findById(req.userId).select('fullName username');
-        const displayName = sender?.fullName || sender?.username || 'Your partner';
+        const sender = await User.findById(req.userId).select('fullName username avatarUrl');
+        const identity = activeIdentity(req, sender);
+        const displayName = identity.name || identity.username || 'Your partner';
 
         sendPushToUser(partnerId.toString(), {
             title: displayName,

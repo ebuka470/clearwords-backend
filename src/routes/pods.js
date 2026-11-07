@@ -19,6 +19,35 @@ const router = express.Router();
 
 const MAX_FAMILY_MEMBERS_PER_POD = 2;
 
+/**
+ * The display identity for the active profile, falling back to the
+ * account owner when there is no profile. Used for message authors
+ * and notifications.
+ */
+function activeIdentity(req, user) {
+    const profile = req.profile || null;
+    return {
+        name: profile?.name || user?.fullName || '',
+        avatar: profile?.emoji || user?.avatarUrl || '',
+        username: profile?.name
+            ? profile.name.toLowerCase().replace(/\s+/g, '_')
+            : (user?.username || (user?.email ? user.email.split('@')[0] : ''))
+    };
+}
+
+/**
+ * Increment a community counter on the active family profile, if any.
+ * Personal accounts (no profileId) are a no-op here — the user-level
+ * counter is still updated by the callers for backward compatibility.
+ */
+async function incProfileCounter(req, field, amount = 1) {
+    if (!req.profileId) return;
+    await User.updateOne(
+        { _id: req.userId, 'familyProfiles._id': req.profileId },
+        { $inc: { [`familyProfiles.$.${field}`]: amount } }
+    );
+}
+
 function normalizeLevel(l) {
     if (typeof l === 'string' && ['beginner', 'intermediate', 'advanced'].includes(l)) {
         return l;
@@ -170,6 +199,7 @@ router.post('/', authenticateUser, resolveProfile, async (req, res) => {
 
         user.podsJoined = (user.podsJoined || 0) + 1;
         await user.save();
+        await incProfileCounter(req, 'podsJoined', 1);
 
         res.status(201).json(pod);
     } catch (error) {
@@ -250,6 +280,7 @@ router.post('/match', authenticateUser, resolveProfile, async (req, res) => {
 
                 user.podsJoined = (user.podsJoined || 0) + 1;
                 await user.save();
+                await incProfileCounter(req, 'podsJoined', 1);
 
                 await Notification.create({
                     userId: user._id,
@@ -283,6 +314,7 @@ router.post('/match', authenticateUser, resolveProfile, async (req, res) => {
 
         user.podsJoined = (user.podsJoined || 0) + 1;
         await user.save();
+        await incProfileCounter(req, 'podsJoined', 1);
 
         res.status(201).json({ matched: true, pod: newPod, created: true });
     } catch (error) {
@@ -372,17 +404,19 @@ router.post('/join-by-code', authenticateUser, resolveProfile, async (req, res) 
 
         user.podsJoined = (user.podsJoined || 0) + 1;
         await user.save();
+        await incProfileCounter(req, 'podsJoined', 1);
 
         const leader = pod.members.find(m => m.role === 'leader');
         if (leader && leader.userId.toString() !== req.userId) {
+            const identity = activeIdentity(req, user);
             await Notification.create({
                 userId: leader.userId,
                 type: 'pod_milestone',
                 sourceId: user._id,
-                sourceUsername: user.username || 'User',
-                sourceAvatar: user.avatarUrl || '',
+                sourceUsername: identity.username || 'User',
+                sourceAvatar: identity.avatar || '',
                 podId: pod._id,
-                content: `${user.fullName || 'Someone'} joined your pod "${pod.name}"`
+                content: `${identity.name || 'Someone'} joined your pod "${pod.name}"`
             });
         }
 
@@ -472,17 +506,19 @@ router.post('/:podId/join', authenticateUser, resolveProfile, async (req, res) =
 
         user.podsJoined = (user.podsJoined || 0) + 1;
         await user.save();
+        await incProfileCounter(req, 'podsJoined', 1);
 
         const leader = pod.members.find(m => m.role === 'leader');
         if (leader && leader.userId.toString() !== req.userId) {
+            const identity = activeIdentity(req, user);
             await Notification.create({
                 userId: leader.userId,
                 type: 'pod_milestone',
                 sourceId: user._id,
-                sourceUsername: user.username || 'User',
-                sourceAvatar: user.avatarUrl || '',
+                sourceUsername: identity.username || 'User',
+                sourceAvatar: identity.avatar || '',
                 podId: pod._id,
-                content: `${user.fullName || 'Someone'} joined your pod "${pod.name}"`
+                content: `${identity.name || 'Someone'} joined your pod "${pod.name}"`
             });
         }
 
@@ -524,6 +560,7 @@ router.delete('/:podId/leave', authenticateUser, resolveProfile, async (req, res
         await pod.save();
 
         await User.findByIdAndUpdate(req.userId, { $inc: { podsJoined: -1 } });
+        await incProfileCounter(req, 'podsJoined', -1);
 
         res.json({ success: true });
     } catch (error) {
@@ -606,6 +643,7 @@ router.post('/:podId/read', authenticateUser, resolveProfile, async (req, res) =
 
 /* ============================================================
    POST /api/pods/:podId/messages
+   Uses active profile identity when present.
    ============================================================ */
 router.post('/:podId/messages', authenticateUser, resolveProfile, moderationMiddleware, async (req, res) => {
     const { podId } = req.params;
@@ -628,14 +666,15 @@ router.post('/:podId/messages', authenticateUser, resolveProfile, moderationMidd
         }
 
         const user = await User.findById(req.userId);
+        const identity = activeIdentity(req, user);
 
         const message = await PodMessage.create({
             podId,
             authorId: user._id,
             profileId: req.profileId || null,
-            authorUsername: user.username || user.email.split('@')[0],
-            authorAvatar: user.avatarUrl || '',
-            authorName: user.fullName || '',
+            authorUsername: identity.username,
+            authorAvatar: identity.avatar,
+            authorName: identity.name,
             text: messageText,
             type: 'text'
         });
@@ -651,7 +690,7 @@ router.post('/:podId/messages', authenticateUser, resolveProfile, moderationMidd
             if (uid === req.userId) return;
             sendPushToUser(uid, {
                 title: pod.name || 'New pod message',
-                body: `${user.fullName || 'Someone'}: ${messageText.slice(0, 60)}${messageText.length > 60 ? '…' : ''}`,
+                body: `${identity.name || 'Someone'}: ${messageText.slice(0, 60)}${messageText.length > 60 ? '…' : ''}`,
                 url: '/community.html',
                 tag: `pod-${pod._id}`,
                 data: { podId: String(pod._id) }
@@ -667,6 +706,7 @@ router.post('/:podId/messages', authenticateUser, resolveProfile, moderationMidd
 
 /* ============================================================
    POST /api/pods/:podId/checkin
+   Uses active profile identity when present.
    ============================================================ */
 router.post('/:podId/checkin', authenticateUser, resolveProfile, async (req, res) => {
     const { podId } = req.params;
@@ -709,14 +749,15 @@ router.post('/:podId/checkin', authenticateUser, resolveProfile, async (req, res
         }
 
         const user = await User.findById(req.userId);
+        const identity = activeIdentity(req, user);
 
         const checkin = await PodMessage.create({
             podId,
             authorId: req.userId,
             profileId: req.profileId || null,
-            authorUsername: user.username || user.email.split('@')[0],
-            authorAvatar: user.avatarUrl || '',
-            authorName: user.fullName || '',
+            authorUsername: identity.username,
+            authorAvatar: identity.avatar,
+            authorName: identity.name,
             text: `✅ Checked in: ${resolvedLessons} lesson${resolvedLessons === 1 ? '' : 's'} this week`,
             type: 'checkin',
             lessonsCompleted: resolvedLessons

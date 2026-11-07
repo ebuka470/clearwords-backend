@@ -4,15 +4,27 @@ import User from '../models/User.js';
 import Progress from '../models/Progress.js';
 import Pod from '../models/Pod.js';
 import { authenticateUser } from '../middleware/auth.js';
+import { resolveProfile } from '../middleware/profile.js';
 import { saveCardSVG } from '../utils/cardRenderer.js';
 
 const router = express.Router();
 
 /**
+ * Increment a counter on the active family profile, if any.
+ */
+async function incProfileCounter(req, field, amount = 1) {
+    if (!req.profileId) return;
+    await User.updateOne(
+        { _id: req.userId, 'familyProfiles._id': req.profileId },
+        { $inc: { [`familyProfiles.$.${field}`]: amount } }
+    );
+}
+
+/**
  * POST /api/cards
  * Create a progress card (metadata only)
  */
-router.post('/', authenticateUser, async (req, res) => {
+router.post('/', authenticateUser, resolveProfile, async (req, res) => {
     const { language, cardType, stats, caption } = req.body;
 
     if (!language || !cardType || !stats) {
@@ -24,7 +36,11 @@ router.post('/', authenticateUser, async (req, res) => {
         if (!user) return res.status(404).json({ error: 'User not found' });
 
         // The client can't be trusted to know its own numbers: read them from Progress
-        const prog = await Progress.findOne({ userId: user._id, language }).lean();
+        const prog = await Progress.findOne({
+            userId: user._id,
+            profileId: req.profileId || null,
+            language
+        }).lean();
         const serverStats = prog ? {
             streak: prog.streak || 0,
             xp: prog.totalXP || 0,
@@ -32,10 +48,19 @@ router.post('/', authenticateUser, async (req, res) => {
             lessonsCompleted: (prog.completedLessons || []).length
         } : {};
 
+        // Card metadata reflects the acting profile when one is active.
+        const displayName = req.profile?.name || user.fullName;
+        const displayAvatar = req.profile?.emoji || user.avatarUrl || '';
+        const displayUsername = req.profile
+            ? req.profile.name.toLowerCase().replace(/\s+/g, '_')
+            : (user.username || user.email.split('@')[0]);
+
         const card = await ProgressCard.create({
             userId: user._id,
-            username: user.username || user.email.split('@')[0],
-            avatarUrl: user.avatarUrl || '',
+            profileId: req.profileId || null,
+            username: displayUsername,
+            displayName,
+            avatarUrl: displayAvatar,
             language,
             cardType,
             stats: { ...stats, ...serverStats },
@@ -44,6 +69,7 @@ router.post('/', authenticateUser, async (req, res) => {
 
         user.cardsShared = (user.cardsShared || 0) + 1;
         await user.save();
+        await incProfileCounter(req, 'cardsShared', 1);
 
         res.status(201).json(card);
     } catch (error) {
@@ -93,9 +119,16 @@ router.post('/:cardId/render', authenticateUser, async (req, res) => {
 /**
  * GET /api/cards/mine
  */
-router.get('/mine', authenticateUser, async (req, res) => {
+router.get('/mine', authenticateUser, resolveProfile, async (req, res) => {
     try {
-        const cards = await ProgressCard.find({ userId: req.userId })
+        const query = { userId: req.userId };
+        if (req.profileId) {
+            query.profileId = req.profileId;
+        } else {
+            query.profileId = null;
+        }
+
+        const cards = await ProgressCard.find(query)
             .sort({ createdAt: -1 })
             .limit(50);
         res.json({
@@ -158,6 +191,7 @@ router.post('/:cardId/share/pod/:podId', authenticateUser, async (req, res) => {
         res.status(400).json({ error: error.message });
     }
 });
+
 /**
  * POST /api/cards/:cardId/share/external
  */

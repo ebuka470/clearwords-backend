@@ -6,6 +6,11 @@ const FamilyProfileSchema = new mongoose.Schema({
     color: { type: String, default: '#2E8B57' },
     language: { type: String, default: null },
     role: { type: String, enum: ['owner', 'learner'], default: 'learner' },
+    // Per-profile community counters (achievements read from these when a profile is active)
+    podsJoined: { type: Number, default: 0, min: 0 },
+    activePairs: { type: Number, default: 0, min: 0 },
+    cardsShared: { type: Number, default: 0, min: 0 },
+    referralCount: { type: Number, default: 0, min: 0 },
     createdAt: { type: Date, default: Date.now }
 }, { _id: true });
 
@@ -123,7 +128,7 @@ const UserSchema = new mongoose.Schema({
     // Notifications preference
     notificationsEnabled: { type: Boolean, default: false },
 
-    // Community stats
+    // Community stats (account-level, kept for backward compatibility)
     podsJoined: { type: Number, default: 0 },
     activePairs: { type: Number, default: 0 },
     cardsShared: { type: Number, default: 0 },
