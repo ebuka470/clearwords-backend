@@ -327,8 +327,8 @@ router.post('/:id/switch', authenticateUser, async (req, res) => {
         // --- HANDLE MAIN ACCOUNT SWITCH ---
         // If the ID is 'main' or matches the User's root _id, we switch to the Main Account
         if (req.params.id === 'main' || req.params.id === user._id.toString()) {
-            user.activeProfileId = null;
-            await user.save();
+            // REMOVED: user.activeProfileId = null; await user.save();
+            // We no longer save the active profile to the database. It is handled locally on the device.
 
             const progress = await Progress.findOne({
                 userId: user._id,
@@ -359,8 +359,8 @@ router.post('/:id/switch', authenticateUser, async (req, res) => {
         );
         if (!profile) return res.status(404).json({ error: 'Profile not found' });
 
-        user.activeProfileId = profile._id;
-        await user.save();
+        // REMOVED: user.activeProfileId = profile._id; await user.save();
+        // We no longer save the active profile to the database. It is handled locally on the device.
 
         const progress = await Progress.findOne({
             userId: user._id,
