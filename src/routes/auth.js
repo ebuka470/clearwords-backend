@@ -67,7 +67,7 @@ function publicUser(user, req) {
         return {
         id: user._id,
         email: user.email,
-        fullName: activeProfile ? activeProfile.name : user.fullName, // <-- Fix applied
+        fullName: user.fullName,
         phone: user.phone,
         segment: user.segment,
         language: user.language,
