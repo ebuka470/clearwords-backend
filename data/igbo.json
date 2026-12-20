@@ -72,10 +72,10 @@
           "audioId": ""
         },
         {
-          "word": "Ọ dịghị nsogbu",
+          "word": "Nsogbu a dịghị",
           "translation": "No problem",
-          "pronunciation": "aw dee-hee n-sog-bu",
-          "example": "Ọ dịghị nsogbu, enyi m.",
+          "pronunciation": "n-sog-bu ah dee-hee",
+          "example": "Nsogbu a dịghị, enyi m.",
           "culturalNote": "Used to say 'you're welcome' or 'no worries'.",
           "audioId": ""
         },
@@ -88,10 +88,10 @@
           "audioId": ""
         },
         {
-          "word": "Ọ bụ echi",
+          "word": "Ka anyị hụ echi",
           "translation": "See you tomorrow",
-          "pronunciation": "aw boo eh-chee",
-          "example": "Ọ bụ echi, jee nke ọma!",
+          "pronunciation": "kah ah-nyee hoo eh-chee",
+          "example": "Ka anyị hụ echi, jee nke ọma!",
           "culturalNote": "Used when parting with plans to meet next day.",
           "audioId": ""
         }
@@ -188,7 +188,7 @@
             "Daalụ",
             "Ọ dị mma",
             "Nnọọ",
-            "Ọ bụ echi"
+            "Ka anyị hụ echi"
           ],
           "correctAnswer": 1,
           "explanation": "'Ọ dị mma' means 'I am fine' and is the standard response."
@@ -212,7 +212,7 @@
             "Daalụ",
             "Nnọọ",
             "Kedu",
-            "Ọ dịghị nsogbu"
+            "Nsogbu a dịghị"
           ],
           "correctAnswer": 0,
           "explanation": "'Daalụ' is the word for 'Thank you'."
@@ -289,7 +289,7 @@
           "word": "Abụọ",
           "translation": "Two",
           "pronunciation": "ah-BWUH",
-          "example": "Abụọ ụmụaka nọ ebe a. (Two children are here.)",
+          "example": "Ụmụaka abụọ nọ ebe a. (Two children are here.)",
           "culturalNote": "Numbers in Igbo are often used in proverbs. 'Abụọ abụọ' means 'two by two'.",
           "audioId": ""
         },
@@ -297,7 +297,7 @@
           "word": "Atọ",
           "translation": "Three",
           "pronunciation": "ah-TOH",
-          "example": "Atọ ụbọchị gara aga. (Three days passed.)",
+          "example": "Ụbọchị atọ gara aga. (Three days ago.)",
           "culturalNote": "The number three is considered sacred in Igbo cosmology, representing the three worlds: the living, the ancestors, and the unborn.",
           "audioId": ""
         },
@@ -305,7 +305,7 @@
           "word": "Anọ",
           "translation": "Four",
           "pronunciation": "ah-NOH",
-          "example": "Anọ ụkwụ oche. (Four legs of the chair.)",
+          "example": "Ụkwụ oche anọ. (Four chair legs.)",
           "culturalNote": "Four market days (Eke, Orie, Afọ, Nkwọ) form the traditional Igbo week.",
           "audioId": ""
         },
@@ -408,7 +408,7 @@
         },
         {
           "speaker": "Adaobi",
-          "text": "Ego ole ka ọ bụ otu?",
+          "text": "Ego ole ka otu bụ?",
           "translation": "How much is one?",
           "audioContext": "Price inquiry",
           "audioId": ""
@@ -485,7 +485,7 @@
         },
         {
           "type": "multipleChoice",
-          "question": "What does 'Ego ole ka ọ bụ otu?' mean?",
+          "question": "What does 'Ego ole ka otu bụ?' mean?",
           "options": [
             "Where is the market?",
             "How much is one?",
@@ -649,7 +649,7 @@
           "explanation": "To negate 'bụ', add '-ghị' to form 'bụghị'.",
           "examples": [
             "Ọ bụghị eziokwu",
-            "Nke a bụghị m"
+            "Nke a abụghị nke m"
           ],
           "pattern": "[Noun/Pronoun] + bụghị + [complement]"
         }
@@ -678,15 +678,15 @@
         },
         {
           "speaker": "Somto",
-          "text": "Mba, ọ bụghị. Esi m Owerri.",
-          "translation": "No, it's not. I'm from Owerri.",
+          "text": "Mba. Esi m Owerri.",
+          "translation": "No. I'm from Owerri.",
           "audioContext": "Correcting",
           "audioId": ""
         },
         {
           "speaker": "Chika",
-          "text": "O Owerri! Ọ dị mma. Nwanne m.",
-          "translation": "Oh Owerri! That's nice. My friend.",
+          "text": "O, Owerri! Ọ dị mma. Nwanne m.",
+          "translation": "Oh, Owerri! That's nice. My friend.",
           "audioContext": "Positive reaction",
           "audioId": ""
         }
@@ -918,14 +918,14 @@
         },
         {
           "speaker": "Adaeze",
-          "text": "Ndo, ọ dị mma. Gbaghara m gị.",
+          "text": "Ndo, ọ dị mma. Gbaghara m.",
           "translation": "Sorry (empathy), it's okay. I forgive you.",
           "audioContext": "Acceptance",
           "audioId": ""
         },
         {
           "speaker": "Ifeanyi",
-          "text": "Daalụ, Adaeze. Echegbula m ọzọ.",
+          "text": "Daalụ, Adaeze. Agaghị m echegbu onwe m ọzọ.",
           "translation": "Thank you, Adaeze. I won't worry again.",
           "audioContext": "Thanks",
           "audioId": ""
@@ -1088,10 +1088,10 @@
           "audioId": ""
         },
         {
-          "word": "Akwa",
-          "translation": "Bed / Cloth (contextual)",
+          "word": "Ákwà",
+          "translation": "Cloth (contextual)",
           "pronunciation": "ah-kwah",
-          "example": "Ọ bụ oge ụra, gaa n'akwa.",
+          "example": "Ákwà a mara mma.",
           "culturalNote": "'Akwa' can mean cloth or bed; context clarifies.",
           "audioId": ""
         },
@@ -1121,7 +1121,7 @@
         },
         {
           "word": "Ọ dịghị",
-          "translation": "There isn't / I don't have",
+          "translation": "There isn't .../ I don't have ...",
           "pronunciation": "aw dee-hee",
           "example": "Ọ dịghị mmiri n'ime iko.",
           "culturalNote": "Common negation.",
@@ -1147,7 +1147,7 @@
           "word": "Enyemaka",
           "translation": "Help",
           "pronunciation": "eh-nyeh-mah-kah",
-          "example": "Chọrọ m enyemaka gị.",
+          "example": "Achọrọ m enyemaka gị.",
           "culturalNote": "Asking for assistance.",
           "audioId": ""
         }
@@ -1157,7 +1157,7 @@
           "concept": "Expressing Want/Need",
           "explanation": "The verb 'chọrọ' (want/need) is used with the pronoun prefix: A chọrọ m (I want), Ị chọrọ (you want), Ọ chọrọ (he/she wants).",
           "examples": [
-            "A chọrọ m mmiri",
+            "Achọrọ m mmiri",
             "Ị chọrọ nri?",
             "Ha chọrọ enyemaka"
           ],
@@ -1177,7 +1177,7 @@
       "dialogue": [
         {
           "speaker": "Obinna",
-          "text": "Nnọọ, nne. A chọrọ m mmiri, biko.",
+          "text": "Nnọọ, nne. Achọrọ m mmiri, biko.",
           "translation": "Welcome, mother. I want water, please.",
           "audioContext": "Request",
           "audioId": ""
@@ -1226,13 +1226,13 @@
           "type": "multipleChoice",
           "question": "How do you say 'I want water' in Igbo?",
           "options": [
-            "A chọrọ m mmiri",
+            "Achọrọ m mmiri",
             "Ị chọrọ mmiri",
             "Nye m mmiri",
             "Mmiri dị mma"
           ],
           "correctAnswer": 0,
-          "explanation": "'A chọrọ m mmiri' is 'I want water'."
+          "explanation": "'Achọrọ m mmiri' is 'I want water'."
         },
         {
           "type": "multipleChoice",
@@ -1335,7 +1335,7 @@
       "topic": "Food",
       "subTopic": "Ordering street food",
       "title": "Level 6: Food and Ordering",
-      "description": "Ordering street food (Yam and Egg, Boli, Suya). Key phrases: 'I want small small,' 'Add pepper,' 'Pack for me take away.'",
+      "description": "Ordering street food (Yam and Egg, Ogede (plantain), Suya). Key phrases: 'I want small small,' 'Add pepper,' 'Pack for me take away.'",
       "learningObjectives": [
         "Learn food vocabulary",
         "Order food at a restaurant or stall",
@@ -1368,11 +1368,11 @@
           "audioId": ""
         },
         {
-          "word": "Boli",
-          "translation": "Roasted plantain",
-          "pronunciation": "boh-lee",
-          "example": "Boli na groundnut na-aga ofuma.",
-          "culturalNote": "Boli is plantain roasted over charcoal, often with groundnut.",
+          "word": "Ogede",
+          "translation": "Plantain",
+          "pronunciation": "oh-geh-deh",
+          "example": "Ogede na ahụekere na-atọ ụtọ ọnụ.",
+          "culturalNote": "Ogede (plantain) is often roasted over charcoal and eaten with groundnut.",
           "audioId": ""
         },
         {
@@ -1392,10 +1392,10 @@
           "audioId": ""
         },
         {
-          "word": "Ntụkwasị",
+          "word": "Gbakwunye",
           "translation": "Add (more)",
-          "pronunciation": "n-too-kwa-see",
-          "example": "Biko, ntụkwasị ose.",
+          "pronunciation": "gba-deh-zhee-eh",
+          "example": "Biko, gbakwunye ose.",
           "culturalNote": "Used when asking for extra portion.",
           "audioId": ""
         },
@@ -1411,7 +1411,7 @@
           "word": "Kechie",
           "translation": "Pack / Wrap",
           "pronunciation": "keh-chee-eh",
-          "example": "Biko, kechie m ya were laa.",
+          "example": "Biko, kechie ya ka m were laa.",
           "culturalNote": "Asking for takeaway.",
           "audioId": ""
         },
@@ -1419,7 +1419,7 @@
           "word": "Were laa",
           "translation": "Take away",
           "pronunciation": "weh-reh lah-ah",
-          "example": "A chọrọ m ji were laa.",
+          "example": "Achọrọ m ji were laa.",
           "culturalNote": "Phrase for takeout.",
           "audioId": ""
         }
@@ -1448,15 +1448,15 @@
       "dialogue": [
         {
           "speaker": "Onye ahịa (Customer)",
-          "text": "Nnọọ. Ị nwere boli taa?",
-          "translation": "Hello. Do you have boli today?",
+          "text": "Nnọọ. Ị nwere ogede taa?",
+          "translation": "Hello. Do you have plantain today?",
           "audioContext": "Inquiry",
           "audioId": ""
         },
         {
           "speaker": "Onye nri (Food seller)",
-          "text": "Ee, enwere m boli ọhụrụ. Ole ka ị chọrọ?",
-          "translation": "Yes, I have fresh boli. How many do you want?",
+          "text": "Ee, enwere m ogede ọhụrụ. Ole ka ị chọrọ?",
+          "translation": "Yes, I have fresh plantain. How many do you want?",
           "audioContext": "Response",
           "audioId": ""
         },
@@ -1492,7 +1492,7 @@
       "culturalNotes": [
         {
           "title": "Street Food Culture",
-          "content": "In Nigerian cities, street food is vibrant. Boli, suya, and roasted corn are sold by roadside vendors. It's common to eat while walking or standing."
+          "content": "In Nigerian cities, street food is vibrant. Roasted plantain (ogede), suya, and roasted corn are sold by roadside vendors. It's common to eat while walking or standing."
         },
         {
           "title": "Spice Preference",
@@ -1505,7 +1505,7 @@
           "question": "How do you say 'Yam and egg' in Igbo?",
           "options": [
             "Ji na àkwá",
-            "Boli na groundnut",
+            "Ogede na ahụekere",
             "Suya na ose",
             "Nri ụtụtụ"
           ],
@@ -1579,12 +1579,12 @@
         },
         "marriage": {
           "tips": [
-            "Surprise your partner by making boli and saying 'Nke a bụ maka gị' (this is for you)."
+            "Surprise your partner by making ogede (roasted plantain) and saying 'Nke a bụ maka gị' (this is for you)."
           ]
         },
         "nigeria": {
           "tips": [
-            "Learn local names: boli is called 'boli' across the South, but some areas have specific terms."
+            "Learn local names: this lesson uses 'ogede' for plantain, but some areas have their own terms for roasted plantain."
           ]
         }
       },
@@ -1727,7 +1727,7 @@
       "dialogue": [
         {
           "speaker": "Onye njem (Traveler)",
-          "text": "Biko, ụlọ ahịa dị ebee?",
+          "text": "Biko, ebee ka ahịa dị?",
           "translation": "Please, where is the market?",
           "audioContext": "Asking directions",
           "audioId": ""
@@ -1762,7 +1762,7 @@
         },
         {
           "speaker": "Onye obodo",
-          "text": "Ọ dịghị nsogbu. Jee nke ọma.",
+          "text": "Nsogbu adịghị. Jee nke ọma.",
           "translation": "No problem. Go well.",
           "audioContext": "Farewell",
           "audioId": ""
@@ -1904,7 +1904,7 @@
           "word": "Ego ole?",
           "translation": "How much?",
           "pronunciation": "eh-goh oh-leh",
-          "example": "Akwa a bụ ego ole?",
+          "example": "Ákwà a bụ ego ole?",
           "culturalNote": "Essential market phrase.",
           "audioId": ""
         },
@@ -2006,7 +2006,7 @@
       "dialogue": [
         {
           "speaker": "Onye ahịa (Customer)",
-          "text": "Nnọọ, nwanne. Akwa a bụ ego ole?",
+          "text": "Nnọọ, nwanne. Ákwà a bụ ego ole?",
           "translation": "Hello, my friend. How much is this cloth?",
           "audioContext": "Asking price",
           "audioId": ""
@@ -2188,9 +2188,9 @@
       ],
       "vocabulary": [
         {
-          "word": "Ọ bụ oge",
+          "word": "Oge eruola",
           "translation": "It is time",
-          "pronunciation": "aw boo oh-geh",
+          "pronunciation": "oh-geh eh-roo-oh-lah",
           "example": "Ọ bụ oge m ga-ala.",
           "culturalNote": "Polite way to announce departure.",
           "audioId": ""
@@ -2204,10 +2204,10 @@
           "audioId": ""
         },
         {
-          "word": "Anọ m ọrụ",
-          "translation": "I am busy",
-          "pronunciation": "ah-noh m or-roo",
-          "example": "Anọ m ọrụ, enweghị m oge.",
+          "word": "Ịrụ ọrụ",
+          "translation": "Working / To work",
+          "pronunciation": "ee-roo or-roo",
+          "example": "Ana m arụ ọrụ, enweghị m oge.",
           "culturalNote": "Excuse to leave or decline.",
           "audioId": ""
         },
@@ -2252,10 +2252,10 @@
           "audioId": ""
         },
         {
-          "word": "Ọ bụ echi",
+          "word": "Aga m ahụ gị echi",
           "translation": "See you tomorrow",
-          "pronunciation": "aw boo eh-chee",
-          "example": "Ọ bụ echi ka anyị ga-ahụ.",
+          "pronunciation": "ah-gah m ah-hoo gee eh-chee",
+          "example": "Aga m ahụ gị echi.",
           "culturalNote": "Used when plans are set.",
           "audioId": ""
         },
@@ -2300,14 +2300,14 @@
         },
         {
           "speaker": "Uche",
-          "text": "Ọ ga-ala ugbu a? Nọrọ obere oge!",
+          "text": "Ị na-apụ ugbu a? Nọrọ obere oge!",
           "translation": "Are you leaving now? Stay a little while!",
           "audioContext": "Urging to stay",
           "audioId": ""
         },
         {
           "speaker": "Ezinne",
-          "text": "Ọ dịghị m aka. Anọ m ọrụ n'ezie. M ga-ezitere gị ozi.",
+          "text": "Enweghị m ohere. Ana m arụ ọrụ n'ezie. M ga-ezitere gị ozi.",
           "translation": "I can't. I'm really busy. I will send you a message.",
           "audioContext": "Politely declining",
           "audioId": ""
@@ -2366,13 +2366,13 @@
           "type": "multipleChoice",
           "question": "How do you say 'I am busy' in Igbo?",
           "options": [
-            "Anọ m ọrụ",
+            "Ana m arụ ọrụ",
             "Ọ na-aga m",
             "Ụra na-atụ m",
             "Agụụ na-agụ m"
           ],
           "correctAnswer": 0,
-          "explanation": "'Anọ m ọrụ' literally 'I am at work' means busy."
+          "explanation": "'Ana m arụ ọrụ' literally 'I am at work' means busy."
         },
         {
           "type": "multipleChoice",
@@ -2380,7 +2380,7 @@
           "options": [
             "Ka ọ dị",
             "Ka emechaa",
-            "Ọ bụ echi",
+            "Aga m ahụ gị echi",
             "Gaa nke ọma"
           ],
           "correctAnswer": 1,
@@ -2392,7 +2392,7 @@
           "options": [
             "Nọrọ ebe a!",
             "Gaa nke ọma!",
-            "Ọ bụ echi!",
+            "Aga m ahụ gị echi!",
             "Daalụ!"
           ],
           "correctAnswer": 0,
@@ -2407,7 +2407,7 @@
         },
         "young": {
           "tips": [
-            "Use 'Anọ m ọrụ' as a polite way to end a phone call with parents."
+            "Use 'Ana m arụ ọrụ' as a polite way to end a phone call with parents."
           ]
         },
         "pro": {
@@ -2756,14 +2756,14 @@
         },
         {
           "speaker": "Nne",
-          "text": "Ọ dị n'ime tebụl.",
+          "text": "Ọ dị n'elu tebụl ahụ",
           "translation": "It is on the table.",
           "audioContext": "Specifying",
           "audioId": ""
         },
         {
           "speaker": "Ada",
-          "text": "Ahụrụ m ya. M ga-eweta ya ugbu a.",
+          "text": "Ahụla m ya. M ga-eweta ya ugbu a.",
           "translation": "I see it. I will bring it now.",
           "audioContext": "Confirmation",
           "audioId": ""
@@ -3173,8 +3173,8 @@
           "word": "Isi",
           "translation": "Head",
           "pronunciation": "ee-see",
-          "example": "Isi m na-awụ.",
-          "culturalNote": "Literal: 'My head is spinning' – means dizzy or headache.",
+          "example": "Isi na-afụ m ụfụ.",
+          "culturalNote": "This expression means that the head hurts; use a different phrase to describe dizziness.",
           "audioId": ""
         },
         {
@@ -3221,7 +3221,7 @@
           "word": "Afọ",
           "translation": "Stomach / Belly",
           "pronunciation": "ah-foh",
-          "example": "Afọ na-agwọ m.",
+          "example": "Afọ na-afụ m ụfụ.",
           "culturalNote": "I have stomach ache.",
           "audioId": ""
         },
@@ -3253,10 +3253,10 @@
       "grammarPoints": [
         {
           "concept": "Expressing Pain",
-          "explanation": "Use 'na-egbu m mgbu' (is causing me pain) or 'na-afụ ụfụ' (hurts). 'Isi m na-awụ' (my head is spinning) is idiomatic.",
+          "explanation": "Use 'na-egbu m mgbu' (is causing me pain) or 'na-afụ ụfụ' (hurts). 'Isi na-afụ m ụfụ' means 'I have a headache'.",
           "examples": [
             "Aka m na-egbu m mgbu",
-            "Afọ na-agwọ m",
+            "Afọ na-afụ m ụfụ",
             "Ọkpụkpụ m na-afụ ụfụ"
           ],
           "pattern": "[Body part] + na- + [pain expression]"
@@ -3324,7 +3324,7 @@
           "type": "multipleChoice",
           "question": "How do you say 'My head hurts'?",
           "options": [
-            "Isi m na-awụ",
+            "Isi na-afụ m ụfụ",
             "Isi m na-egbu m mgbu",
             "Aka m na-afụ ụfụ",
             "Ụkwụ m na-egbu m"
@@ -3372,13 +3372,13 @@
           "type": "multipleChoice",
           "question": "Which phrase describes a stomach ache?",
           "options": [
-            "Afọ na-agwọ m",
+            "Afọ na-afụ m ụfụ",
             "Isi na-awụ m",
             "Ụkwụ na-egbu m",
             "Aka na-afụ m ụfụ"
           ],
           "correctAnswer": 0,
-          "explanation": "'Afọ na-agwọ m' means 'my stomach is hurting me'."
+          "explanation": "'Afọ na-afụ m ụfụ' means 'my stomach is hurting me'."
         }
       ],
       "segmentCustomizations": {
@@ -3389,7 +3389,7 @@
         },
         "young": {
           "tips": [
-            "Use these terms if you feel unwell while in Nigeria – 'Isi m na-awụ' is widely understood."
+            "Use these terms if you feel unwell while in Nigeria – 'Isi na-afụ m ụfụ' is widely understood."
           ]
         },
         "pro": {
@@ -3443,10 +3443,10 @@
       ],
       "vocabulary": [
         {
-          "word": "Àcha",
+          "word": "Agba",
           "translation": "Colour",
-          "pronunciation": "ah-chah",
-          "example": "Àcha ọ bụla dị mma.",
+          "pronunciation": "ah-gbah",
+          "example": "Agba ọ bụla dị mma.",
           "culturalNote": "General term for colour.",
           "audioId": ""
         },
@@ -3483,7 +3483,7 @@
           "audioId": ""
         },
         {
-          "word": "Anụnụ",
+          "word": "Acha anụnụ anụnụ",
           "translation": "Blue",
           "pronunciation": "ah-noo-noo",
           "example": "Ọ na-eyi uwe anụnụ anụnụ.",
@@ -3518,7 +3518,7 @@
           "word": "Yiri",
           "translation": "Wear / Dress",
           "pronunciation": "yee-ree",
-          "example": "A na-eyi m uwe ọhụrụ taa.",
+          "example": "Ana m eyi uwe ọhụrụ taa.",
           "culturalNote": "Verb for wearing clothes.",
           "audioId": ""
         }
@@ -3528,11 +3528,11 @@
           "concept": "Verb 'yi' (to wear)",
           "explanation": "'Yi' is the verb for wearing clothes. It is conjugated with the pronoun prefix.",
           "examples": [
-            "A na-eyi m uwe",
+            "Ana m eyi uwe",
             "Ị na-eyi akwa",
             "Ọ na-eyi okpu"
           ],
-          "pattern": "[Pronoun] + na- + eyi + [clothing]"
+          "pattern": "Ana m/Ị na-/Ọ na-eyi + [clothing]"
         },
         {
           "concept": "Describing Colour",
@@ -3548,21 +3548,21 @@
       "dialogue": [
         {
           "speaker": "Ngozi",
-          "text": "Uwe gị mara mma taa! Àcha ole ka ọ bụ?",
+          "text": "Uwe gị mara mma taa! Kedu agba ọ bụ?",
           "translation": "Your outfit is beautiful today! What colour is it?",
           "audioContext": "Compliment",
           "audioId": ""
         },
         {
           "speaker": "Adanna",
-          "text": "Daalụ. Ọ bụ anụnụ anụnụ. Ankara m hụrụ n'ahịa.",
+          "text": "Daalụ. Ọ bụ acha anụnụ anụnụ. Azụrụ m Ankara n'ahịa.",
           "translation": "Thank you. It is blue. I bought the Ankara at the market.",
           "audioContext": "Response",
           "audioId": ""
         },
         {
           "speaker": "Ngozi",
-          "text": "Ọ na-amasị m. Ị ga-eyi ya gaa agbamakwụkwọ?",
+          "text": "Ọ masịrị m. Ị ga-eyi ya gaa agbamakwụkwọ ahụ?",
           "translation": "I like it. Will you wear it to the wedding?",
           "audioContext": "Follow-up",
           "audioId": ""
@@ -3660,7 +3660,7 @@
         },
         "pro": {
           "tips": [
-            "If attending a Nigerian event, asking 'Àcha ole ka ezinụlọ ahụ na-eyi?' helps you match the aso ebi."
+            "If attending a Nigerian event, asking 'Agba ole ka ezinụlọ ahụ na-eyi?' helps you match the aso ebi."
           ]
         },
         "marriage": {
@@ -3757,7 +3757,7 @@
           "audioId": ""
         },
         {
-          "word": "Fụọ",
+          "word": "Sa ezé",
           "translation": "Brush (teeth)",
           "pronunciation": "foo-oh",
           "example": "A fụrụ m ezé m.",
@@ -3998,11 +3998,11 @@
           "audioId": ""
         },
         {
-          "word": "Mkpụrụ",
-          "translation": "Generator / Battery",
-          "pronunciation": "m-kpoo-roo",
-          "example": "Gbanye mkpụrụ, biko.",
-          "culturalNote": "'Mkpụrụ' short for 'mkpụrụ ọkụ' (power plant).",
+          "word": "Igwe ọkụ",
+          "translation": "Generator",
+          "pronunciation": "ee-gweh or-koo",
+          "example": "Gbanye igwe ọkụ, biko.",
+          "culturalNote": "Common term for a generator; battery is usually 'batrị'.",
           "audioId": ""
         },
         {
@@ -4101,7 +4101,7 @@
         },
         {
           "speaker": "Onye njem",
-          "text": "Gaa ahịa. Ego ole?",
+          "text": "Ahịa. Ego ole?",
           "translation": "To the market. How much?",
           "audioContext": "Price negotiation",
           "audioId": ""
@@ -4325,9 +4325,9 @@
           "audioId": ""
         },
         {
-          "word": "Onye ọrụ ụlọ ọrụ",
+          "word": "Onye ọrụ ọfịs",
           "translation": "Office worker",
-          "pronunciation": "aw-nyeh or-roo oo-loh or-roo",
+          "pronunciation": "aw-nyeh or-roo or-fees",
           "example": "Ọ rụrụ ọrụ n'ụlọ ọrụ.",
           "culturalNote": "Formal employment.",
           "audioId": ""
@@ -4380,7 +4380,7 @@
         },
         {
           "speaker": "Nkechi",
-          "text": "A bụ m onye ahịa. A na-ere m akwa.",
+          "text": "A bụ m onye ahịa. Ana m ere akwa.",
           "translation": "I am a trader. I sell clothes.",
           "audioContext": "Response",
           "audioId": ""
@@ -4925,14 +4925,14 @@
       "dialogue": [
         {
           "speaker": "Ada",
-          "text": "Ihu igwe taa dị ụkọ! Anwụ ọkụ nke ukwuu.",
+          "text": "Ihu igwe taa dị mma! Anwụ ọkụ nke ukwuu.",
           "translation": "The weather today is extreme! The sun is very hot.",
           "audioContext": "Comment",
           "audioId": ""
         },
         {
           "speaker": "Chidi",
-          "text": "Ee, oge ọkọchị bụ. Oyi na-atụ m n'ụtụtụ.",
+          "text": "Ee, oge ọkọchị bụ oge. Oyi na-atụ m n'ụtụtụ.",
           "translation": "Yes, it's dry season. I am cold in the mornings.",
           "audioContext": "Agree",
           "audioId": ""
@@ -5576,9 +5576,9 @@
           "audioId": ""
         },
         {
-          "word": "Olee otú",
+          "word": "Kedu",
           "translation": "How",
-          "pronunciation": "oh-leh eh-too",
+          "pronunciation": "keh-doo",
           "example": "Olee otú e si eme nke a?",
           "culturalNote": "Method or manner.",
           "audioId": ""
@@ -5600,10 +5600,10 @@
           "audioId": ""
         },
         {
-          "word": "Afa ole?",
+          "word": "Afọ ole?",
           "translation": "How old?",
-          "pronunciation": "ah-fah oh-leh",
-          "example": "Afa ole ka ị dị?",
+          "pronunciation": "ah-for oh-leh",
+          "example": "Afọ ole ka ị dị?",
           "culturalNote": "Asking age is normal.",
           "audioId": ""
         },
@@ -5742,7 +5742,7 @@
             "Ebee?",
             "Mgbe?",
             "Gịnị kpatara?",
-            "Olee otú?"
+            "Kedu?"
           ],
           "correctAnswer": 2,
           "explanation": "'Gịnị kpatara...?' = Why...?"
@@ -6208,7 +6208,7 @@
         },
         {
           "speaker": "Nkechi",
-          "text": "Ekwela m. Debe ya n'etiti anyị.",
+          "text": "Agaghị m eme ya. Debe ya n'etiti anyị.",
           "translation": "I won't. Keep it between us.",
           "audioContext": "Promise",
           "audioId": ""
@@ -6636,11 +6636,11 @@
           "audioId": ""
         },
         {
-          "word": "Ọrịrị",
-          "translation": "Invitation",
-          "pronunciation": "or-ree-ree",
-          "example": "E nyere m gị ọrịrị.",
-          "culturalNote": "Formal word for invitation.",
+          "word": "Ịkpọ òkù",
+          "translation": "Invitation / inviting",
+          "pronunciation": "ee-kpoh oh-koo",
+          "example": "A kpọrọ m òkù.",
+          "culturalNote": "A common expression meaning to invite someone or issue an invitation.",
           "audioId": ""
         },
         {
@@ -6760,8 +6760,8 @@
         },
         {
           "speaker": "Chinedu",
-          "text": "N'ogige Ọgọọ, n'elekere anọ.",
-          "translation": "At Ogọọ Hall, at 4 o'clock.",
+          "text": "N'ogige Ọgọọ, n'elekere itoolu.",
+          "translation": "At Ogọọ Hall, at 9 o'clock.",
           "audioContext": "Time & place",
           "audioId": ""
         },
@@ -6931,10 +6931,10 @@
           "audioId": ""
         },
         {
-          "word": "Ọ bụ Chukwu",
+          "word": "Ọ bụrụ na Chukwu chọrọ",
           "translation": "God willing",
           "pronunciation": "aw boo choo-kwoo",
-          "example": "Ọ bụ Chukwu, m ga-abịa.",
+          "example": "Ọ bụrụ na Chukwu chọrọ, m ga-abịa.",
           "culturalNote": "Pious deferral.",
           "audioId": ""
         },
@@ -7060,7 +7060,7 @@
         },
         {
           "title": "God Willing",
-          "content": "Ọ bụ Chukwu (If God wills) is a common qualifier. It acknowledges that plans are not certain, and also reflects deep faith."
+          "content": "Ọ bụrụ na Chukwu chọrọ (If God wills) is a common qualifier. It acknowledges that plans are not certain, and also reflects deep faith."
         }
       ],
       "practiceExercises": [
@@ -7071,7 +7071,7 @@
             "M ga-agbalị",
             "Ọ ga-amasị m ịbịa",
             "Anọghị m n'obodo",
-            "Ọ bụ Chukwu"
+            "Ọ bụrụ na Chukwu chọrọ"
           ],
           "correctAnswer": 1,
           "explanation": "'Ọ ga-amasị m' shows genuine desire to attend."
@@ -7094,7 +7094,7 @@
           "options": [
             "Ọ dị m nwute, enweghị m ike ịbịa",
             "Aga m abịa",
-            "Ọ bụ Chukwu",
+            "Ọ bụrụ na Chukwu chọrọ",
             "Anọghị m ebe ahụ"
           ],
           "correctAnswer": 0,
@@ -7148,7 +7148,7 @@
         },
         "nigeria": {
           "tips": [
-            "Some communities expect you to say 'Ọ bụ Chukwu' even for definite plans – it's humility."
+            "Some communities expect you to say 'Ọ bụrụ na Chukwu chọrọ' even for definite plans – it's humility."
           ]
         }
       },
@@ -7196,10 +7196,10 @@
           "audioId": ""
         },
         {
-          "word": "Na-egbu mara",
+          "word": "Ụdị mara mma",
           "translation": "Stunning / Killer look",
-          "pronunciation": "nah-eh-gboo mah-rah",
-          "example": "Uwe gị na-egbu mara!",
+          "pronunciation": "oo-dee mah-rah mmah",
+          "example": "Uwe gị mara mma nke ukwuu!",
           "culturalNote": "Slangy, high praise.",
           "audioId": ""
         },
@@ -7244,10 +7244,10 @@
           "audioId": ""
         },
         {
-          "word": "Ọ na-adị mma",
+          "word": "Ọ dị mma nke ukwuu",
           "translation": "It looks good",
-          "pronunciation": "aw nah-dee m-mah",
-          "example": "Akwa gị ọhụrụ na-adị mma.",
+          "pronunciation": "aw dee mmah n-keh oo-kwoo",
+          "example": "Ákwà gị ọhụrụ na-adị mma.",
           "culturalNote": "For objects/clothes.",
           "audioId": ""
         },
@@ -7260,10 +7260,10 @@
           "audioId": ""
         },
         {
-          "word": "Ị ga-adi ogologo ndụ",
+          "word": "Ị ga-ebi ndụ ogologo",
           "translation": "You will live long",
-          "pronunciation": "ee gah ah-dee oh-goh-loh-goh n-doo",
-          "example": "Ị ga-adi ogologo ndụ, nne!",
+          "pronunciation": "ee gah eh-bee n-doo oh-goh-loh-goh",
+          "example": "Ị ga-ebi ndụ ogologo, nne!",
           "culturalNote": "Blessing in response to a compliment.",
           "audioId": ""
         }
@@ -7293,7 +7293,7 @@
       "dialogue": [
         {
           "speaker": "Adanna",
-          "text": "Chioma! Uwe gị na-egbu mara! Ebee ka ị zụtara ya?",
+          "text": "Chioma! Uwe gị mara mma nke ukwuu. Ebee ka ị zụtara ya?",
           "translation": "Chioma! Your outfit is stunning! Where did you buy it?",
           "audioContext": "Compliment",
           "audioId": ""
@@ -7321,7 +7321,7 @@
         },
         {
           "speaker": "Adanna",
-          "text": "Ọ bụ eziokwu. Ị ga-adi ogologo ndụ!",
+          "text": "Ọ bụ eziokwu. Ị ga-ebi ndụ ogologo",
           "translation": "It's the truth. You will live long!",
           "audioContext": "Blessing response",
           "audioId": ""
@@ -7509,19 +7509,19 @@
           "audioId": ""
         },
         {
-          "word": "Ị ga-adi ogologo ndụ",
-          "translation": "You will live long",
-          "pronunciation": "ee gah ah-dee oh-goh-loh-goh n-doo",
-          "example": "Ị ga-adi ogologo ndụ, nne.",
-          "culturalNote": "Blessing to the bereaved.",
+          "word": "Chineke ga-akasi gị obi",
+          "translation": "God will comfort you",
+          "pronunciation": "chee-neh-keh gah ah-kah-see gee oh-bee",
+          "example": "Chineke ga-akasi gị obi.",
+          "culturalNote": "A faith-based expression of comfort; use when appropriate to the listener's beliefs.",
           "audioId": ""
         },
         {
-          "word": "Ekwela ka obi gbaa gị mgba",
-          "translation": "Don't let your heart wrestle you",
-          "pronunciation": "eh-kweh-lah kah oh-bee gbah-ah gee m-gbah",
-          "example": "Ekwela ka obi gbaa gị mgba.",
-          "culturalNote": "Don't be overwhelmed.",
+          "word": "Ka obi sie gị ike",
+          "translation": "Take heart / Be strong",
+          "pronunciation": "kah oh-bee see-eh gee ee-keh",
+          "example": "Ka obi sie gị ike.",
+          "culturalNote": "A supportive expression used to encourage someone during a difficult time.",
           "audioId": ""
         },
         {
@@ -7533,11 +7533,11 @@
           "audioId": ""
         },
         {
-          "word": "Daalụ maka ndo gị",
-          "translation": "Thank you for your condolences",
-          "pronunciation": "dah-loo mah-kah n-doh gee",
-          "example": "Daalụ maka ndo gị, anyị nwere obi ụtọ maka nkwado unu.",
-          "culturalNote": "Grateful response.",
+          "word": "Daalụ maka nkasi obi unu",
+          "translation": "Thank you for your comfort / condolences",
+          "pronunciation": "dah-loo mah-kah n-kah-see oh-bee oo-noo",
+          "example": "Daalụ maka nkasi obi unu.",
+          "culturalNote": "A response expressing gratitude for other people's sympathy and support.",
           "audioId": ""
         }
       ],
@@ -7553,9 +7553,9 @@
         },
         {
           "concept": "Blessing the bereaved",
-          "explanation": "Use 'Ị ga-adi ogologo ndụ' or 'Chineke ga-elekọta gị'.",
+          "explanation": "Use 'Ị ga-ebi ndụ ogologo' or 'Chineke ga-elekọta gị'.",
           "examples": [
-            "Ị ga-adi ogologo ndụ",
+            "Ị ga-ebi ndụ ogologo",
             "Chineke ga-enye gị ume"
           ],
           "pattern": "[Pronoun] + ga- + [verb phrase]"
@@ -7571,14 +7571,14 @@
         },
         {
           "speaker": "Ada",
-          "text": "Daalụ, Chuka. Ọ bụ ọnwụ siri ike.",
-          "translation": "Thank you, Chuka. It was a hard death.",
+          "text": "Daalụ, Chuka. Ọ bụ oge siri ike.",
+          "translation": "Thank you, Chuka. This is a difficult time.",
           "audioContext": "Gratitude",
           "audioId": ""
         },
         {
           "speaker": "Chuka",
-          "text": "Gbaa ume. Ọ ga-aka mma. Ị ga-adi ogologo ndụ.",
+          "text": "Gbaa ume. Ọ ga-aka mma. Ị ga-ebi ndụ ogologo.",
           "translation": "Be strong. It will get better. You will live long.",
           "audioContext": "Encouragement",
           "audioId": ""
@@ -7630,7 +7630,7 @@
           "type": "multipleChoice",
           "question": "What is an appropriate response to condolences?",
           "options": [
-            "Daalụ maka ndo gị",
+            "Daalụ maka nkasi obi unu",
             "Ọ bụghị eziokwu",
             "Aga m abịa",
             "Ọ dị mma"
@@ -7656,7 +7656,7 @@
           "options": [
             "Ọnwụ",
             "Olili",
-            "Ị ga-adi ogologo ndụ",
+            "Ị ga-ebi ndụ ogologo",
             "Ọ ga-aka mma"
           ],
           "correctAnswer": 2,
@@ -7681,7 +7681,7 @@
         },
         "marriage": {
           "tips": [
-            "Support your spouse during loss – 'Ị ga-adi ogologo ndụ' is a powerful affirmation."
+            "Support your spouse during loss – 'Ị ga-ebi ndụ ogologo' is a powerful affirmation."
           ]
         },
         "nigeria": {
@@ -7793,9 +7793,9 @@
           "question": "Your friend thanks you for your support. How do you respond?",
           "options": [
             "Daalụ",
-            "Ọ dịghị nsogbu",
+            "Nsogbu a dịghị",
             "Anyị nọnyeere gị",
-            "Ị ga-adi ogologo ndụ"
+            "Ị ga-ebi ndụ ogologo"
           ],
           "correctAnswer": 2,
           "explanation": "'Anyị nọnyeere gị' = We are with you – reinforces solidarity."
@@ -8001,7 +8001,7 @@
         },
         {
           "speaker": "Ọkwọ ụgbọ",
-          "text": "Ee, bata. Anyị ga-ala ugbu a.",
+          "text": "Ee, bata. Anyị na-apụ ugbu a.",
           "translation": "Yes, get in. We are leaving now.",
           "audioContext": "Invitation",
           "audioId": ""
@@ -8523,7 +8523,7 @@
           "word": "Ọgwụ mịrị amị",
           "translation": "Capsules/Tablets",
           "pronunciation": "or-gwoo mee-ree ah-mee",
-          "example": "Ṇụọ ọgwụ a abụọ n'ụtụtụ.",
+          "example": "Soro ntuziaka e dere na ngwugwu ọgwụ ahụ.",
           "culturalNote": "Instructions for pills.",
           "audioId": ""
         }
@@ -8587,9 +8587,9 @@
         },
         {
           "speaker": "Onye na-ere ọgwụ",
-          "text": "Ṇụọ paracetamol otu abụọ ugboro atọ n'ụbọchị. Ọgwụ ịba a, otu ụbọchị.",
-          "translation": "Take paracetamol two tablets three times a day. This malaria medicine, once a day.",
-          "audioContext": "Dosage",
+          "text": "Soro ntuziaka e dere na ngwugwu ọgwụ ahụ, ma jụọ onye ọrụ ahụike ma ị ghọtaghị ha.",
+          "translation": "Follow the instructions on the medicine packaging, and ask a health professional if you do not understand them.",
+          "audioContext": "Safe medicine-use guidance",
           "audioId": ""
         }
       ],
@@ -8838,7 +8838,7 @@
         },
         {
           "speaker": "Chidi",
-          "text": "A na-esi m nri. Nri ji na àkwá.",
+          "text": "Ana m esi nri. Nri ji na àkwá.",
           "translation": "I am cooking food. Yam and eggs.",
           "audioContext": "Current activity",
           "audioId": ""
@@ -8852,7 +8852,7 @@
         },
         {
           "speaker": "Chidi",
-          "text": "Chee ntị! Mmiri na-ezo. Bata ngwa ngwa.",
+          "text": "Gee ntị! Mmiri na-ezo. Bata ngwa ngwa.",
           "translation": "Listen! It is raining. Come in quickly.",
           "audioContext": "Urgent",
           "audioId": ""
@@ -9572,32 +9572,32 @@
         {
           "word": "Gbakwunye",
           "translation": "Add more",
-          "pronunciation": "gba-kwoo-nyeh",
+          "pronunciation": "gba-deh-tzeh",
           "example": "Gbakwunye nnu ma ọ dị mkpa.",
           "culturalNote": "Add extra.",
           "audioId": ""
         },
         {
-          "word": "Gbanwụọ",
+          "word": "Gbanye",
           "translation": "Switch on",
-          "pronunciation": "gba-nwoo-oh",
-          "example": "Gbanwụọ ọkụ, biko.",
+          "pronunciation": "gba-nyeh",
+          "example": "Gbanye ọkụ, biko.",
           "culturalNote": "Turn on light/appliance.",
           "audioId": ""
         },
         {
-          "word": "Gbachie",
-          "translation": "Switch off / Close",
-          "pronunciation": "gba-chee-eh",
-          "example": "Gbachie igwe oyoyo.",
-          "culturalNote": "Turn off generator.",
+          "word": "Gbanyụọ",
+          "translation": "Switch off / Turn off",
+          "pronunciation": "gba-nyoo-oh",
+          "example": "Gbanyụọ igwe ọkụ.",
+          "culturalNote": "Use for turning off a light, appliance, or generator.",
           "audioId": ""
         },
         {
-          "word": "Kpọọ",
+          "word": "Sie",
           "translation": "Boil / Heat",
-          "pronunciation": "kpo-oh",
-          "example": "Kpọọ mmiri tupu ị tinye tea.",
+          "pronunciation": "see-eh",
+          "example": "Sie mmiri tupu ị tinye tea.",
           "culturalNote": "Boil water.",
           "audioId": ""
         },
@@ -9618,10 +9618,10 @@
           "audioId": ""
         },
         {
-          "word": "Nụrụ",
+          "word": "Detụ ire",
           "translation": "Taste",
-          "pronunciation": "noo-roo",
-          "example": "Nụrụ ya ma ọ dị ụtọ.",
+          "pronunciation": "deh-too ee-reh",
+          "example": "Detụ ya ire ma ọ dị ụtọ.",
           "culturalNote": "Check seasoning.",
           "audioId": ""
         }
@@ -9633,7 +9633,7 @@
           "examples": [
             "Bepụ!",
             "Tinye!",
-            "Gbachie!",
+            "Gbanyụọ!",
             "Chere!"
           ],
           "pattern": "(Biko) + [verb root]"
@@ -9652,7 +9652,7 @@
       "dialogue": [
         {
           "speaker": "Nne",
-          "text": "Ada, bịa zie m nri.",
+          "text": "Ada, bịa sie m nri.",
           "translation": "Ada, come and cook for me.",
           "audioContext": "Call",
           "audioId": ""
@@ -9666,7 +9666,7 @@
         },
         {
           "speaker": "Nne",
-          "text": "Nke mbụ, bepụ ji ahụ n'ime obere iberibe.",
+          "text": "Mbụ, bee otu ahụ n'ime obere iberibe.",
           "translation": "First, cut the yam into small pieces.",
           "audioContext": "Instruction 1",
           "audioId": ""
@@ -9687,14 +9687,14 @@
         },
         {
           "speaker": "Ada",
-          "text": "M ga-eme nke ahụ. Ọ ga-esi ruo mgbe?",
+          "text": "Ọ ga-ewe oge ole ka o sie?",
           "translation": "I will do that. How long will it cook?",
           "audioContext": "Clarify",
           "audioId": ""
         },
         {
           "speaker": "Nne",
-          "text": "Chere ihe dịka nkeji iri, gbachie ọkụ, nụrụ ya.",
+          "text": "Chere ihe dịka nkeji iri, gbanyụọ ọkụ, detụ ya ire.",
           "translation": "Wait about ten minutes, turn off the heat, taste it.",
           "audioContext": "Final steps",
           "audioId": ""
@@ -9739,7 +9739,7 @@
           "type": "multipleChoice",
           "question": "How do you say 'Turn off the generator'?",
           "options": [
-            "Gbanwụọ mkpụrụ",
+            "Gbanye igwe ọkụ",
             "Gbachie mkpụrụ",
             "Tinye mkpụrụ",
             "Kwụsị mkpụrụ"
@@ -10245,7 +10245,7 @@
         },
         {
           "title": "Proverbs in Formal Speech",
-          "content": "Elders and orators use proverbs to convey wisdom. A speech without a proverb is considered bare. Example: 'Onye ji onye n'azụ, ka ọ na-aga' (He who carries someone on his back decides the direction)."
+          "content": "Elders and orators use proverbs to convey wisdom. A speech without a proverb is considered bare. Example: 'Onye ji onye n'azụ, na-ekpebi ntụziaka ahụ' (He who carries someone on his back decides the direction)."
         }
       ],
       "practiceExercises": [
@@ -10416,7 +10416,7 @@
           "question": "At the restaurant, the visitor wants to order yam and egg. How do you say it?",
           "options": [
             "Ji na àkwá",
-            "Boli na groundnut",
+            "Ogede na groundnut",
             "Suya na ose",
             "Nri abalị"
           ],
@@ -10550,16 +10550,16 @@
           "audioId": ""
         },
         {
-          "word": "Anwụ na-awa n'ụra, ọ dịghị onye ma ebe ọ ga-ada",
+          "word": "Anwụ na-awa n'ụra, ọ dịghị onye maara ebe ọ ga-ada.",
           "translation": "The sun rises from its sleep, no one knows where it will set",
-          "pronunciation": "ah-nwoo nah-wah-wah n oo-rah, aw dee-hee aw-nyeh mah eh-beh aw gah ah-dah",
+          "pronunciation": "ah-nwoo nah-wah-wah n oo-rah, aw dee-hee aw-nyeh mah-rah eh-beh aw gah ah-dah",
           "culturalNote": "Life is uncertain; the future is unknown.",
           "audioId": ""
         },
         {
-          "word": "Onye ji onye n'azụ, ka ọ na-aga",
+          "word": "Onye ji onye n'azụ, na-ekpebi ntụziaka ahụ.",
           "translation": "He who carries someone on his back decides the direction",
-          "pronunciation": "aw-nyeh jee aw-nyeh n ah-zoo, kah aw nah-ah-gah",
+          "pronunciation": "aw-nyeh jee aw-nyeh n ah-zoo, nah-eh-kpeh-bee n-too-zee-ah-kah ah-hoo",
           "culturalNote": "The one in charge leads; often said of leaders.",
           "audioId": ""
         },
@@ -10571,9 +10571,9 @@
           "audioId": ""
         },
         {
-          "word": "Otu mkpịsị aka adịghị ebu ihe elu",
+          "word": "Otu mkpịsị aka agaghị ebuli ibu dị arọ.",
           "translation": "One finger cannot lift a load",
-          "pronunciation": "oh-too m-kpee-see ah-kah ah-dee-hee eh-boo ee-heh eh-loo",
+          "pronunciation": "oh-too m-kpee-see ah-kah ah-gah-hee eh-boo-lee ee-boo dee ah-raw",
           "culturalNote": "Unity is strength; teamwork is essential.",
           "audioId": ""
         },
@@ -10672,7 +10672,7 @@
           "options": [
             "Onye kwe, Chineke ekwe",
             "Anwụ na-awa n'ụra",
-            "Otu mkpịsị aka adịghị ebu ihe elu",
+            "Otu mkpịsị aka agaghị ebuli ibu dị arọ",
             "Eze enweghị ihe ọ na-eri"
           ],
           "correctAnswer": 2,
@@ -10692,7 +10692,7 @@
         },
         {
           "type": "multipleChoice",
-          "question": "What is the meaning of 'Anwụ na-awa n'ụra, ọ dịghị onye ma ebe ọ ga-ada'?",
+          "question": "What is the meaning of 'Anwụ na-awa n'ụra, ọ dịghị onye maara ebe ọ ga-ada'?",
           "options": [
             "The sun is hot",
             "Life is uncertain",
@@ -11059,10 +11059,10 @@
         },
         {
           "word": "Gbese",
-          "translation": "Money / Cash",
+          "translation": "Debt / Money owed",
           "pronunciation": "gbeh-seh",
-          "example": "Enweghị m gbese ugbu a.",
-          "culturalNote": "Slang for money, popular in music.",
+          "example": "Enwere m gbese.",
+          "culturalNote": "A borrowed slang term commonly associated with debt or owing money; usage varies by context.",
           "audioId": ""
         },
         {
@@ -11146,8 +11146,8 @@
         },
         {
           "speaker": "Chibụike",
-          "text": "Ọ dị mma, mana enweghị m gbese. Ajebo ka ị bụ?",
-          "translation": "I'm good, but I have no cash. Are you an ajebo?",
+          "text": "Ọ dị mma, mana enweghị m ego ugbu a. Ajebo ka ị bụ?",
+          "translation": "I'm good, but I don't have money right now. Are you an ajebo?",
           "audioContext": "Teasing",
           "audioId": ""
         },
@@ -11160,7 +11160,7 @@
         },
         {
           "speaker": "Chibụike",
-          "text": "Ọ bụrụ na enwere m gbese, m ga-abịa. Ma nwatakịrị a kọnkọ nke ukwuu, gị onwe gị!",
+          "text": "Ọ bụrụ na enwere m ego, m ga-abịa. Ma nwatakịrị a kọnkọ nke ukwuu, gị onwe gị!",
           "translation": "If I have money, I will come. But this child is very stubborn, you yourself!",
           "audioContext": "Playful insult",
           "audioId": ""
@@ -12700,10 +12700,10 @@
         },
         {
           "word": "Mmegharị",
-          "translation": "Event / Action",
+          "translation": "Movement / Motion",
           "pronunciation": "m-meh-hah-ree",
           "example": "Mmegharị ndị a mere ngwa ngwa.",
-          "culturalNote": "Plot events.",
+          "culturalNote": "Refers to movement or motion; it is not a general equivalent for every kind of event or action.",
           "audioId": ""
         }
       ],
@@ -12995,7 +12995,7 @@
         },
         {
           "type": "multipleChoice",
-          "question": "He blesses you: 'Ị ga-adi ogologo ndụ.' How do you respond?",
+          "question": "He blesses you: 'Ị ga-ebi ndụ ogologo.' How do you respond?",
           "options": [
             "Daalụ, nna m. Chineke gozie gị.",
             "Ee, m ga-adị.",
